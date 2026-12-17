@@ -1,0 +1,12 @@
+version: v1alpha1
+metadata:
+  name: zot
+  version: 1.0.0
+  author: rickietang
+  description: |
+    zot pull-through OCI registry cache as a Talos extension service
+    (machine-level, outside Kubernetes). Serves :5000 on the host
+    network namespace; cache persists in /var/lib/zot (EPHEMERAL).
+  compatibility:
+    talos:
+      version: ">= v1.14.0"

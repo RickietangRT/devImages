@@ -1,0 +1,21 @@
+name: zot
+container:
+  entrypoint: ./zot
+  args:
+    - serve
+    - /etc/zot/config.json
+  mounts:
+    - source: /var/lib/zot        # Talos EPHEMERAL 分区，可写；缓存重启不丢
+      destination: /var/lib/zot
+      type: bind
+      options:
+        - rshared
+        - bind
+depends:
+  # configuration: true → 启动前等 ExtensionServiceConfig（gen_patches
+  # 从 pipeline/talos/extensions/zot.yaml 注入）就位
+  - configuration: true
+  - network:
+      - addresses
+      - connectivity
+restart: always
